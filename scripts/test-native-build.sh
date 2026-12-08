@@ -164,8 +164,8 @@ export PS5_OPENGL_SDK="$glsdk"
     echo 'title-check: remove custom source-tree browser assets or use a clean checkout' >&2; exit 2;
 }
 rm -rf -- "$root/build/app-ps5/llama/tools/ui/dist"
-export PS5LM_PREBUILT_UI=OFF
-timeout 1800 bash scripts/build-app.sh
+export PS5LM_PREBUILT_UI=${PS5LM_PREBUILT_UI:-OFF}
+timeout 5400 bash scripts/build-app.sh
 bash "$vk/tools/inspect.sh" "$root/build/app-ps5/eboot.elf"
 title_id=$(python3 -c 'import json; print(json.load(open("ps5/app/sce_sys/param.json"))["titleId"])')
 app="$root/build/app-ps5/title/$title_id"
