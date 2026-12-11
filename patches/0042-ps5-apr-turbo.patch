@@ -2859,7 +2859,7 @@ index 0199c734e..d4d9eeb04 100644
 +    }()),
 +    compact_bufs(no_alloc) {
 +    if (compact_kpool && mem_idx) {
-+        const uint32_t n_layer     = model.hparams.n_layer();
++        const uint32_t n_layer     = model.hparams.n_layer_all;
 +        const uint32_t kpool       = model.hparams.indexer_kpool;
 +        const uint32_t n_stream_kv = mem_idx->get_n_stream();
 +        const uint32_t idx_dim     = model.hparams.indexer_head_size;
